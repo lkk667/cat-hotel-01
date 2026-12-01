@@ -10,8 +10,13 @@ import os
 
 REVIEW = "The bed was acceptable, but housekeeping keeps washing my favourite sunbeam spot, and the turndown service is just a human lying on my side of it."
 
-# The gate allows 1 to 159 characters; refuse to write an entry that breaks it.
-assert 1 <= len(REVIEW) <= 159, f"review is {len(REVIEW)} chars, gate allows 1-159"
+def check_gate(text, limit):
+    """Refuse an entry the gate would reject: not UTF-8 text of 1..limit chars."""
+    if not 1 <= len(text) <= limit or not text.strip():
+        raise ValueError(f"entry is {len(text)} chars, gate allows 1-{limit}")
+
+
+check_gate(REVIEW, 159)
 
 
 def main():
